@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meftahul Islam — Diploma Interior Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f8fafc;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: rgba(15, 23, 42, 0.08);
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: rgba(15, 118, 110, 0.1);
+      --accent-glow: rgba(15, 118, 110, 0.25);
+      --nav-bg: rgba(255, 255, 255, 0.78);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.12);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 8px;
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #090d16;
+      --bg-secondary: #0f1623;
+      --bg-card: rgba(15, 22, 35, 0.75);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(248, 250, 252, 0.09);
+      --accent: #2dd4bf;
+      --accent-hover: #5eead4;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --accent-glow: rgba(45, 212, 191, 0.22);
+      --nav-bg: rgba(9, 13, 22, 0.78);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body {
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Ambient Background Mesh */
+    .ambient-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.45;
+      transition: background 0.4s ease;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      top: -160px;
+      right: -120px;
+      background: var(--accent-soft);
+    }
+
+    .orb-2 {
+      width: 440px;
+      height: 440px;
+      bottom: 5%;
+      left: -140px;
+      background: var(--accent-soft);
+    }
+
+    /* Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 20px -4px var(--accent-glow);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #042f2e;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px -4px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 96px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      border: 1px solid rgba(15, 118, 110, 0.15);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 var(--accent-glow); }
+      70% { box-shadow: 0 0 0 8px rgba(15, 118, 110, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 36px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-card {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1.08;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .photo-badge-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .photo-badge-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .badge-stat {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    /* Section Styling */
+    section {
+      padding: 88px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+      max-width: 640px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-lead {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    /* Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .metric-card {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .metric-label {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .skill-card {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .skill-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .skill-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .exp-card {
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .exp-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: rgba(15, 118, 110, 0.35);
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .exp-role {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .exp-company {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .exp-duration {
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .exp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exp-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .exp-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .project-category {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Education Grid */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .edu-card {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .edu-year {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .edu-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .edu-inst {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .edu-result {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Contact Section */
+    .contact-box {
+      padding: 56px 48px;
+      border-radius: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .contact-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .contact-box {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-photo-wrap {
+        order: -1;
+        justify-content: flex-start;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .skills-grid,
+      .projects-grid,
+      .edu-grid,
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        padding: 32px 24px;
+      }
+
+      .hero {
+        padding: 64px 0 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Meftahul Islam</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#conduct">Code of Conduct</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg id="sunIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="#contact" class="btn btn-primary">Hire Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="reveal">
+            <div class="status-pill">
+              <span class="pulse-dot"></span>
+              <span>Available for Residential &amp; Commercial Projects</span>
+            </div>
+            <h1>Meftahul Islam</h1>
+            <p class="hero-subtitle">Diploma Interior Designer &bull; 5+ Years Experience</p>
+            <p class="hero-desc">
+              Detail-oriented Bangladeshi Diploma Interior Designer with 5 years of progressive industry experience across leading architectural and interior design firms in Dhaka, translating client briefs into functional, aesthetically refined residences, corporate offices, and retail showrooms.
+            </p>
+            <div class="hero-meta">
+              <span class="meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                Mirpur DOHS, Dhaka, Bangladesh
+              </span>
+              <span class="meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                Senior Interior Designer
+              </span>
+            </div>
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary">Explore Selected Work</a>
+              <a href="https://behance.net/meftahul-islam" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Behance Portfolio</a>
+            </div>
+          </div>
+
+          <div class="hero-photo-wrap reveal">
+            <div class="photo-card">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='650' viewBox='0 0 600 650'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%23134e4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='650' fill='url(%23bg)'/%3E%3Ccircle cx='300' cy='240' r='95' fill='%23ffffff' fill-opacity='0.18'/%3E%3Cpath d='M140 560 C140 430 460 430 460 560 Z' fill='%23ffffff' fill-opacity='0.18'/%3E%3Ctext x='300' y='265' font-family='sans-serif' font-size='72' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E"
+                alt="Meftahul Islam — Diploma Interior Designer"
+              />
+              <div class="photo-badge">
+                <div>
+                  <div class="photo-badge-title">Dhaka, Bangladesh</div>
+                  <div class="photo-badge-sub">Spatial &amp; Technical Design</div>
+                </div>
+                <div class="badge-stat">5+ Yrs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics Strip -->
+        <div class="metrics-grid reveal">
+          <div class="metric-card">
+            <div class="metric-value">5+</div>
+            <div class="metric-label">Years Industry Experience</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">25+</div>
+            <div class="metric-label">Residential &amp; Retail Renders</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">12,000</div>
+            <div class="metric-label">Max Project Scale (Sq. Ft.)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">3.68</div>
+            <div class="metric-label">Diploma CGPA (BTEB)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">About</div>
+          <h2 class="section-title">From Space Planning &amp; 3D Visualization to On-Site Execution</h2>
+          <p class="section-lead">
+            Proven track record across leading architectural and interior design firms in Dhaka translating client briefs into functional, aesthetically refined residential apartments, corporate offices, and retail showrooms—covering working drawings, joinery detailing, BOQ estimation, MEP coordination, and site supervision.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills & Core Competencies -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Capabilities</div>
+          <h2 class="section-title">Technical Skills &amp; Core Competencies</h2>
+          <p class="section-lead">Hands-on proficiency across CAD drafting, photorealistic rendering, and architectural site delivery.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            <h3>CAD &amp; 3D Modeling</h3>
+            <div class="tag-list">
+              <span class="tag">AutoCAD (2D/3D)</span>
+              <span class="tag">SketchUp Pro</span>
+              <span class="tag">3ds Max</span>
+              <span class="tag">Revit Architecture</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            </div>
+            <h3>Rendering &amp; Graphics</h3>
+            <div class="tag-list">
+              <span class="tag">V-Ray</span>
+              <span class="tag">Lumion</span>
+              <span class="tag">Enscape</span>
+              <span class="tag">Adobe Photoshop</span>
+              <span class="tag">Adobe Illustrator</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            </div>
+            <h3>Execution, BOQ &amp; Planning</h3>
+            <div class="tag-list">
+              <span class="tag">Working Drawings</span>
+              <span class="tag">Joinery &amp; Millwork</span>
+              <span class="tag">Material Estimation (BOQ)</span>
+              <span class="tag">False Ceiling, HVAC &amp; Lighting</span>
+              <span class="tag">Site Supervision</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section id="experience" class="section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Career Journey</div>
+          <h2 class="section-title">Work Experience</h2>
+          <p class="section-lead">Five years of progressive experience across interior design and architectural consultancies in Dhaka.</p>
+        </div>
+
+        <div class="timeline">
+          <!-- Role 1 -->
+          <article class="exp-card reveal">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">Senior Interior Designer</h3>
+                <div class="exp-company">Aesthetic Space &amp; Architects Ltd. &bull; Banani, Dhaka</div>
+              </div>
+              <span class="exp-duration">Jan 2024 – Present</span>
+            </div>
+            <ul class="exp-list">
+              <li>Lead end-to-end interior design for luxury duplex residences and corporate headquarters ranging from 2,500 to 12,000 sq. ft. across Gulshan, Banani, and Uttara.</li>
+              <li>Prepare complete architectural working drawing packages, custom furniture joinery details, reflected ceiling plans, and electrical/lighting layouts.</li>
+              <li>Coordinate directly with MEP engineers, carpenters, and material vendors to maintain design fidelity and budget adherence on site.</li>
+            </ul>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="exp-card reveal">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">Interior Designer &amp; 3D Visualizer</h3>
+                <div class="exp-company">Urban Line Interior &amp; Construction &bull; Dhanmondi, Dhaka</div>
+              </div>
+              <span class="exp-duration">Mar 2022 – Dec 2023</span>
+            </div>
+            <ul class="exp-list">
+              <li>Developed space-planning options, mood boards, and photorealistic 3D renders using SketchUp, 3ds Max, and V-Ray for 25+ residential and retail showroom projects.</li>
+              <li>Compiled accurate Bill of Quantities (BOQ), material specification schedules, and vendor cost comparisons for client approval.</li>
+              <li>Conducted weekly site inspections to verify gypsum board partitions, HPL/veneer finishes, and modular kitchen installations.</li>
+            </ul>
+          </article>
+
+          <!-- Role 3 -->
+          <article class="exp-card reveal">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">Junior Interior Designer</h3>
+                <div class="exp-company">Studio Craft Design Consultants &bull; Uttara, Dhaka</div>
+              </div>
+              <span class="exp-duration">Jan 2021 – Feb 2022</span>
+            </div>
+            <ul class="exp-list">
+              <li>Performed on-site laser measurements and drafted as-built AutoCAD floor plans, elevations, and sections for residential apartments and clinics.</li>
+              <li>Assisted senior architects in selecting wall finishes, tiles, sanitary fittings, and ambient lighting fixtures within client budgets.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Project Scope</div>
+          <h2 class="section-title">Featured Project Types</h2>
+          <p class="section-lead">Key residential, corporate, and commercial interior typologies delivered across Dhaka.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div>
+              <div class="project-category">Residential</div>
+              <h3>Luxury Duplex Residences</h3>
+              <p>End-to-end interior design, custom furniture joinery details, reflected ceiling plans, lighting layouts, and site execution spanning 2,500–12,000 sq. ft.</p>
+            </div>
+            <div class="project-footer">
+              <span>Gulshan, Banani &amp; Uttara</span>
+              <span>AutoCAD &bull; V-Ray</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div>
+              <div class="project-category">Commercial</div>
+              <h3>Corporate Headquarters</h3>
+              <p>Spatial planning, working drawing packages, custom cabinetry/millwork, and MEP/vendor coordination for large-scale corporate offices in Dhaka.</p>
+            </div>
+            <div class="project-footer">
+              <span>Banani &amp; Dhaka</span>
+              <span>3ds Max &bull; Revit</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div>
+              <div class="project-category">Retail &amp; Clinics</div>
+              <h3>Retail Showrooms &amp; Clinics</h3>
+              <p>Space-planning options, mood boards, photorealistic 3D renders, BOQ schedules, and site quality checks across 25+ residential and retail projects.</p>
+            </div>
+            <div class="project-footer">
+              <span>Dhanmondi &amp; Uttara</span>
+              <span>SketchUp &bull; BOQ</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Credentials -->
+    <section id="education" class="section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Academic Background</div>
+          <h2 class="section-title">Education &amp; Credentials</h2>
+        </div>
+
+        <div class="edu-grid">
+          <div class="edu-card reveal">
+            <span class="edu-year">2020</span>
+            <h3>Diploma-in-Engineering (Architecture &amp; Interior Design)</h3>
+            <div class="edu-inst">Dhaka Polytechnic Institute (BTEB)</div>
+            <div class="edu-result">CGPA: 3.68 / 4.00</div>
+          </div>
+
+          <div class="edu-card reveal">
+            <span class="edu-year">2016</span>
+            <h3>Secondary School Certificate (SSC – Science)</h3>
+            <div class="edu-inst">Monipur High School &amp; College, Dhaka</div>
+            <div class="edu-result">GPA: 4.89 / 5.00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Freelancer Code of Conduct -->
+    <section id="conduct" class="section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Ethics &amp; Standards</div>
+          <h2 class="section-title">Freelancer Code of Conduct</h2>
+          <p class="section-lead">Core commitments guiding client communication, intellectual property, AI transparency, and project delivery.</p>
+        </div>
+
+        <div class="conduct-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; align-items: start;">
+          <figure class="reveal" style="margin: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: var(--bg-card); box-shadow: var(--shadow-md);">
+            <img
+              src="Gemini_Generated_Image.jpeg"
+              alt="Freelancer Code of Conduct infographic listing 10 principles"
+              style="width: 100%; height: auto; display: block;"
+            />
+          </figure>
+
+          <div class="exp-card reveal" style="height: 100%;">
+            <h3 style="margin-bottom: 14px;">Client &amp; Platform Commitments</h3>
+            <ul class="exp-list">
+              <li><strong>01–02:</strong> Represent profile and portfolio claims truthfully; keep payments and communication within platform rules.</li>
+              <li><strong>03–04:</strong> Never create or request fake reviews; follow all platform account rules.</li>
+              <li><strong>05–06:</strong> Protect client files and passwords; use only licensed or approved creative assets.</li>
+              <li><strong>07–08:</strong> Disclose AI use when required; review AI output for accuracy and bias.</li>
+              <li><strong>09–10:</strong> Obtain permission before publishing client work; report risks early and keep accurate records.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div>
+            <div class="section-eyebrow">Contact</div>
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-lead" style="margin-bottom: 28px;">
+              Reach out for senior interior design roles, architectural visualization, working drawings, or residential and commercial interior projects in Dhaka.
+            </p>
+            <a href="mailto:meftahul.interior@gmail.com" class="btn btn-primary">Send an Email</a>
+          </div>
+
+          <div class="contact-links">
+            <a href="mailto:meftahul.interior@gmail.com" class="contact-item">
+              <div class="contact-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div>
+                <span class="contact-label">Email</span>
+                <span class="contact-val">meftahul.interior@gmail.com</span>
+              </div>
+            </a>
+
+            <a href="tel:+8801712489320" class="contact-item">
+              <div class="contact-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div>
+                <span class="contact-label">Phone</span>
+                <span class="contact-val">+880 1712-489320</span>
+              </div>
+            </a>
+
+            <a href="https://behance.net/meftahul-islam" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <div class="contact-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              </div>
+              <div>
+                <span class="contact-label">Portfolio</span>
+                <span class="contact-val">behance.net/meftahul-islam</span>
+              </div>
+            </a>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <div>
+                <span class="contact-label">Location</span>
+                <span class="contact-val">Mirpur DOHS, Dhaka, Bangladesh</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Meftahul Islam &bull; Diploma Interior Designer. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Dark / Light Mode Toggle with Persistence
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('themeToggle');
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          root.setAttribute('data-theme', 'dark');
+          sunIcon.style.display = 'block';
+          moonIcon.style.display = 'none';
+        } else {
+          root.removeAttribute('data-theme');
+          sunIcon.style.display = 'none';
+          moonIcon.style.display = 'block';
+        }
+      }
+
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+      toggleBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        const nextTheme = isDark ? 'light' : 'dark';
+        localStorage.setItem('portfolio-theme', nextTheme);
+        applyTheme(nextTheme);
+      });
+    })();
+
+    // Scroll Reveal IntersectionObserver
+    (function () {
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      reveals.forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
